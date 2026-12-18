@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISI GEOMETRI: Petualangan di Kota Batik</title>
+
+  <!-- Google Fonts: Fredoka (Judul & Tombol) & Nunito (Teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sogan: '#5D3A1A',
+            'sogan-dark': '#3B230E',
+            'sogan-light': '#7C4F26',
+            emas: '#D99B26',
+            'emas-light': '#F6C453',
+            perkamen: '#FDF6E7',
+            'perkamen-dark': '#F2E3C6',
+            indigoBatik: '#1E3A5F',
+            'indigo-dark': '#132742',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       GAYA KUSTOM TEMA BATIK PEKALONGAN
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: #3B230E;
+      overflow-x: hidden;
+      background-color: #1E3A5F;
+    }
+
+    /* Latar Indigo Batik dengan pola Kawung & Jlamprang SVG halus */
+    .batik-bg {
+      background-color: #1E3A5F;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(217, 155, 38, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(246, 196, 83, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(93, 58, 26, 0.45), transparent 62%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none' stroke='%23D99B26' stroke-opacity='0.14' stroke-width='1.3'%3E%3Cellipse cx='46' cy='22' rx='11' ry='20'/%3E%3Cellipse cx='46' cy='70' rx='11' ry='20'/%3E%3Cellipse cx='22' cy='46' rx='20' ry='11'/%3E%3Cellipse cx='70' cy='46' rx='20' ry='11'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%23F6C453' fill-opacity='0.1'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23D99B26' fill-opacity='0.12'/%3E%3Ccircle cx='92' cy='0' r='5' fill='%23D99B26' fill-opacity='0.12'/%3E%3Ccircle cx='0' cy='92' r='5' fill='%23D99B26' fill-opacity='0.12'/%3E%3Ccircle cx='92' cy='92' r='5' fill='%23D99B26' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Strip Ornamen Batik Parang Atas & Bawah */
+    .parang-strip {
+      background-color: #5D3A1A;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 24 L12 0 L24 0 L12 24 Z M24 24 L36 0 L48 0 L36 24 Z' fill='%23D99B26' fill-opacity='0.28'/%3E%3Ccircle cx='12' cy='12' r='2.3' fill='%23F6C453' fill-opacity='0.48'/%3E%3Ccircle cx='36' cy='12' r='2.3' fill='%23F6C453' fill-opacity='0.48'/%3E%3C/svg%3E");
+    }
+
+    /* Papan Kayu Sogan dengan Paku Emas */
+    .wood-board {
+      position: relative;
+      background: linear-gradient(180deg, #7C4F26 0%, #5D3A1A 52%, #422710 100%);
+      border: 4px solid #3B230E;
+      box-shadow:
+        0 6px 0 #261507,
+        0 12px 24px rgba(0, 0, 0, 0.36),
+        inset 0 2px 2px rgba(253, 246, 231, 0.3),
+        inset 0 -4px 8px rgba(30, 15, 4, 0.45);
+    }
+
+    .wood-nail {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #FDE68A, #D99B26 70%, #5D3A1A 100%);
+      border: 1.5px solid #3B230E;
+    }
+
+    /* Kartu Gulungan Krem Perkamen (#FDF6E7) */
+    .parchment-card {
+      position: relative;
+      background: linear-gradient(160deg, #FFFDF8 0%, #FDF6E7 56%, #F2E3C6 100%);
+      border: 3px solid #C89747;
+      box-shadow:
+        0 8px 0 rgba(93, 58, 26, 0.48),
+        0 14px 28px rgba(0, 0, 0, 0.28),
+        inset 0 0 24px rgba(217, 155, 38, 0.16);
+    }
+
+    /* Tombol 3D Taktil */
+    .game-btn {
+      font-family: 'Fredoka', sans-serif;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .game-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #F6C453 0%, #D99B26 60%, #B07614 100%);
+      color: #3B230E;
+      border: 3px solid #5D3A1A;
+      box-shadow: 0 5px 0 #5D3A1A, 0 8px 16px rgba(0,0,0,0.28), inset 0 2px 2px rgba(255,255,255,0.6);
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 2px 0 #5D3A1A;
+    }
+
+    .btn-indigo {
+      background: linear-gradient(180deg, #2B5182 0%, #1E3A5F 60%, #132742 100%);
+      color: #FDF6E7;
+      border: 3px solid #0C1A2E;
+      box-shadow: 0 5px 0 #0C1A2E, 0 8px 16px rgba(0,0,0,0.28), inset 0 2px 2px rgba(255,255,255,0.25);
+    }
+    .btn-indigo:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0C1A2E;
+    }
+
+    .btn-sogan {
+      background: linear-gradient(180deg, #7C4F26 0%, #5D3A1A 60%, #422710 100%);
+      color: #FDF6E7;
+      border: 3px solid #2B1809;
+      box-shadow: 0 4px 0 #2B1809, 0 6px 12px rgba(0,0,0,0.25), inset 0 2px 2px rgba(253,246,231,0.25);
+    }
+    .btn-sogan:active:not(:disabled) {
+      box-shadow: 0 1px 0 #2B1809;
+    }
+
+    /* Tombol Pilihan Jawaban Anti-Spoiler (Netral & Tidak Membocorkan Kunci) */
+    .option-btn {
+      background: #FFFDF8;
+      border: 2.5px solid #C89747;
+      box-shadow: 0 4px 0 #B38132;
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #FEF3D6;
+      border-color: #D99B26;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #9A6B1E;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #9A6B1E;
+    }
+    /* Gaya Pilihan Netral Terpilih */
+    .option-btn.selected-neutral {
+      background: linear-gradient(135deg, #FEF0C7 0%, #E6EFFA 100%) !important;
+      border-color: #1E3A5F !important;
+      box-shadow: 0 4px 0 #1E3A5F !important;
+      transform: translateY(-1px);
+    }
+    .option-btn.unselected-locked {
+      opacity: 0.72;
+    }
+
+    /* Animasi */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float-1 { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-float-2 { animation: floatSlow 4.2s ease-in-out infinite 0.5s; }
+    .animate-float-3 { animation: floatSlow 3.9s ease-in-out infinite 1s; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.82); }
+      75% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .title-stroke {
+      color: #F6C453;
+      text-shadow:
+        -2px -2px 0 #3B230E,
+         2px -2px 0 #3B230E,
+        -2px  2px 0 #3B230E,
+         2px  2px 0 #3B230E,
+         0px  5px 0 #261507,
+         0px  9px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="batik-bg min-h-screen flex flex-col justify-between selection:bg-emas-light selection:text-sogan-dark">
+
+  <!-- Canvas Konfeti untuk Perayaan Akhir -->
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  <!-- Strip Batik Parang Atas -->
+  <div class="parang-strip h-3 w-full border-b-2 border-emas/65 shrink-0"></div>
+
+  <!-- ============================================================
+       HUD ATAS GLOBAL (Tampil setelah masuk permainan)
+       Menampilkan: Identitas Pemain, Nyawa, Poin, Musik BGM, & SFX
+       ============================================================ -->
+  <header id="topBar" class="hidden sticky top-0 z-30 w-full bg-indigo-dark/95 backdrop-blur-md border-b-2 border-emas/65 shadow-lg">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Kiri: Identitas Game & Pemain -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="navigateTo('map')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-emas-light to-emas border-2 border-perkamen flex items-center justify-center shadow-md hover:scale-105 transition" title="Ke Peta Level">
+          <svg class="w-5 h-5 text-sogan-dark" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.5 8 12 11.7 5.5 8 12 4.3zM5 9.8l6 3.4v6.3l-6-3.3V9.8zm8 9.7v-6.3l6-3.4v6.4l-6 3.3z"/>
+          </svg>
+        </button>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-emas-light text-sm sm:text-base tracking-wide flex items-center gap-1.5">
+            <span>MISI GEOMETRI</span>
+            <span class="hidden md:inline text-perkamen/60">•</span>
+            <span id="hudPlayerBadge" class="text-xs sm:text-sm font-body font-extrabold text-perkamen bg-sogan/90 px-2 py-0.5 rounded-lg border border-emas/50 truncate max-w-[160px] sm:max-w-[240px]">
+              Pemain
+            </span>
+          </div>
+          <div id="hudSchoolText" class="text-[11px] text-perkamen/80 truncate max-w-[210px] sm:max-w-[320px]">
+            SMP Kelas IX • Kota Batik
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Nyawa, Total Poin, Musik BGM, & SFX -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Nyawa -->
+        <div class="flex items-center gap-1 bg-sogan border border-emas/65 rounded-xl px-2.5 py-1.5 shadow-inner" title="Sisa Nyawa">
+          <span id="hudLives" class="text-sm sm:text-base tracking-wider leading-none">❤️❤️❤️</span>
+        </div>
+
+        <!-- Poin -->
+        <div class="flex items-center gap-1 bg-sogan border border-emas/65 rounded-xl px-2.5 py-1.5 shadow-inner" title="Total Poin">
+          <span class="text-sm sm:text-base leading-none">⭐</span>
+          <span id="hudPoints" class="font-display font-bold text-emas-light text-sm sm:text-base">0</span>
+        </div>
+
+        <!-- Toggle Musik Gamelan (BGM) -->
+        <button onclick="toggleBgm()" id="bgmToggleBtn" class="game-btn btn-sogan rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1" title="Aktifkan/Matikan Musik Latar Gamelan">
+          <span>🎵</span>
+          <span id="bgmStatusLabel">Musik: ON</span>
+        </button>
+
+        <!-- Toggle Efek Suara (SFX) -->
+        <button onclick="toggleSfx()" id="sfxToggleBtn" class="game-btn btn-sogan rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1" title="Aktifkan/Matikan Efek Suara">
+          <span>🔊</span>
+          <span id="sfxStatusLabel">SFX: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       WADAH UTAMA SEMUA LAYAR
+       ============================================================ -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col justify-center relative z-10">
+
+    <!-- ==========================================================
+         1. LAYAR AWAL (FORM IDENTITAS & PENGATURAN GURU)
+         ========================================================== -->
+    <section id="screen-intro" class="screen-enter w-full">
+      <div class="relative rounded-3xl overflow-hidden border-4 border-emas/80 shadow-2xl bg-gradient-to-b from-[#1E3A5F] via-[#274B7A] to-[#422710] p-5 sm:p-8">
+
+        <!-- Ornamen Motif Batik Kawung & Jlamprang Sudut -->
+        <svg class="pointer-events-none absolute top-3 left-3 w-20 h-20 sm:w-28 sm:h-28 opacity-25" viewBox="0 0 100 100">
+          <g fill="none" stroke="#F6C453" stroke-width="2">
+            <circle cx="50" cy="50" r="42" stroke-dasharray="4 3"/>
+            <circle cx="50" cy="50" r="24"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16"/><ellipse cx="50" cy="76" rx="8" ry="16"/>
+            <ellipse cx="24" cy="50" rx="16" ry="8"/><ellipse cx="76" cy="50" rx="16" ry="8"/>
+            <circle cx="50" cy="50" r="6" fill="#F6C453"/>
+          </g>
+        </svg>
+        <svg class="pointer-events-none absolute top-3 right-3 w-20 h-20 sm:w-28 sm:h-28 opacity-25" viewBox="0 0 100 100">
+          <g fill="none" stroke="#F6C453" stroke-width="2">
+            <circle cx="50" cy="50" r="42" stroke-dasharray="4 3"/>
+            <circle cx="50" cy="50" r="24"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16"/><ellipse cx="50" cy="76" rx="8" ry="16"/>
+            <ellipse cx="24" cy="50" rx="16" ry="8"/><ellipse cx="76" cy="50" rx="16" ry="8"/>
+            <circle cx="50" cy="50" r="6" fill="#F6C453"/>
+          </g>
+        </svg>
+
+        <!-- Siluet Kota Batik Pekalongan di Bawah -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 opacity-35">
+          <svg viewBox="0 0 1000 210" class="w-full h-36 sm:h-48 object-cover" preserveAspectRatio="none">
+            <path d="M55 68 Q85 38 125 58 Q155 34 195 62 Q210 72 185 82 L60 82 Q40 78 55 68 Z" fill="#F6C453" opacity="0.28"/>
+            <path d="M775 64 Q810 34 855 54 Q890 30 930 58 Q945 70 920 80 L780 80 Q760 76 775 64 Z" fill="#F6C453" opacity="0.28"/>
+            <path d="M0 210 L0 150 L55 125 L110 150 L110 210 Z" fill="#261507"/>
+            <path d="M95 210 L95 125 L165 90 L235 125 L235 210 Z" fill="#3B230E"/>
+            <rect x="462" y="58" width="76" height="152" fill="#261507"/>
+            <path d="M450 62 Q500 12 550 62 Z" fill="#3B230E"/>
+            <circle cx="500" cy="12" r="6" fill="#F6C453"/>
+            <path d="M620 210 L620 130 L700 96 L780 130 L780 210 Z" fill="#3B230E"/>
+            <path d="M765 210 L765 140 L845 110 L925 140 L925 210 Z" fill="#261507"/>
+          </svg>
+        </div>
+
+        <!-- Bar Tombol Guru & Rekap Data di Atas Layar Awal -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sogan/95 border border-emas-light/80 text-emas-light text-xs font-extrabold tracking-wide shadow">
+            <span>🏛️</span>
+            <span>MATEMATIKA SMP KELAS IX • BUDAYA BATIK PEKALONGAN</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openRecapModal()" class="game-btn btn-sogan rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>📊</span>
+              <span>Rekap Data Pemain</span>
+            </button>
+            <button type="button" onclick="openTeacherModal()" class="game-btn btn-indigo rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>⚙️</span>
+              <span>Pengaturan Guru (Drive & Email)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Judul Utama & Ilustrasi 3 Bangun Ruang -->
+        <div class="relative z-10 text-center mb-6">
+          <h1 class="font-display font-bold text-4xl sm:text-6xl tracking-wide title-stroke leading-tight">
+            MISI GEOMETRI
+          </h1>
+          <div class="wood-board rounded-2xl px-6 sm:px-9 py-2.5 mt-2.5 inline-block">
+            <span class="wood-nail top-1.5 left-1.5"></span>
+            <span class="wood-nail top-1.5 right-1.5"></span>
+            <span class="wood-nail bottom-1.5 left-1.5"></span>
+            <span class="wood-nail bottom-1.5 right-1.5"></span>
+            <p class="font-display font-bold text-perkamen text-lg sm:text-2xl tracking-wide">
+              Petualangan di Kota Batik
+            </p>
+          </div>
+
+          <!-- 3 Bangun Ruang Melayang -->
+          <div class="flex items-end justify-center gap-5 sm:gap-9 mt-5">
+            <div class="animate-float-1 flex flex-col items-center">
+              <svg class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-lg" viewBox="0 0 120 140">
+                <path d="M22 30 L22 108 A38 14 0 0 0 98 108 L98 30 Z" fill="#2B7BB9" stroke="#0F2C47" stroke-width="3.5"/>
+                <ellipse cx="60" cy="30" rx="38" ry="14" fill="#7DD3FC" stroke="#0F2C47" stroke-width="3.5"/>
+              </svg>
+              <span class="text-[11px] font-display font-bold text-sky-200 bg-indigo-dark/80 px-2.5 py-0.5 rounded-full">Tabung</span>
+            </div>
+            <div class="animate-float-2 flex flex-col items-center">
+              <svg class="w-18 h-22 sm:w-24 sm:h-28 drop-shadow-lg" viewBox="0 0 130 145">
+                <path d="M65 14 L18 112 A47 16 0 0 0 112 112 Z" fill="#D99B26" stroke="#422710" stroke-width="3.5" stroke-linejoin="round"/>
+                <ellipse cx="65" cy="112" rx="47" ry="16" fill="none" stroke="#FDE68A" stroke-dasharray="4 4" stroke-width="2"/>
+              </svg>
+              <span class="text-[11px] font-display font-bold text-amber-200 bg-indigo-dark/80 px-2.5 py-0.5 rounded-full">Kerucut</span>
+            </div>
+            <div class="animate-float-3 flex flex-col items-center">
+              <svg class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-lg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="46" fill="#7E22CE" stroke="#2E064F" stroke-width="3.5"/>
+                <ellipse cx="60" cy="60" rx="46" ry="14" fill="none" stroke="#F3E8FF" stroke-dasharray="4 4" stroke-width="2"/>
+                <ellipse cx="44" cy="39" rx="10" ry="5" transform="rotate(-30 44 39)" fill="#FFFFFF" opacity="0.45"/>
+              </svg>
+              <span class="text-[11px] font-display font-bold text-purple-200 bg-indigo-dark/80 px-2.5 py-0.5 rounded-full">Bola</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Identitas Pemain Wajib -->
+        <div class="relative z-10 max-w-xl mx-auto parchment-card rounded-3xl p-5 sm:p-7">
+          <div class="text-center mb-4">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-sogan-dark">
+              🪪 Identitas Petualang Batik
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-sogan/85 mt-1">
+              Lengkapi data dirimu sebelum memulai misi penyelamatan Festival Batik Pekalongan!
+            </p>
+          </div>
+
+          <form id="playerIdentityForm" onsubmit="handleStartAdventure(event)" class="space-y-4">
+            <div>
+              <label for="inputPlayerName" class="block text-xs sm:text-sm font-extrabold text-sogan-dark mb-1">
+                Nama Lengkap <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="inputPlayerName"
+                placeholder="Contoh: Ahmad Fauzan"
+                class="w-full rounded-xl border-2 border-emas bg-white px-4 py-2.5 text-sogan-dark font-bold focus:outline-none focus:border-indigoBatik transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="inputPlayerSchool" class="block text-xs sm:text-sm font-extrabold text-sogan-dark mb-1">
+                  Asal Sekolah <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="inputPlayerSchool"
+                  placeholder="Contoh: SMP Negeri 1 Pekalongan"
+                  class="w-full rounded-xl border-2 border-emas bg-white px-4 py-2.5 text-sogan-dark font-bold focus:outline-none focus:border-indigoBatik transition"
+                />
+              </div>
+
+              <div>
+                <label for="inputPlayerClass" class="block text-xs sm:text-sm font-extrabold text-sogan-dark mb-1">
+                  Kelas <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="inputPlayerClass"
+                  value="Kelas IX"
+                  placeholder="Kelas IX"
+                  class="w-full rounded-xl border-2 border-emas bg-white px-4 py-2.5 text-sogan-dark font-bold focus:outline-none focus:border-indigoBatik transition"
+                />
+              </div>
+            </div>
+
+            <!-- Pesan Validasi Inline (Pengganti alert()) -->
+            <div id="identityErrorBox" class="hidden rounded-xl bg-red-100 border-2 border-red-400 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-red-800">
+              ⚠️ Mohon isi Nama Lengkap, Asal Sekolah, dan Kelas terlebih dahulu!
+            </div>
+
+            <div class="pt-1 flex flex-col items-center">
+              <button type="submit" class="w-full game-btn btn-gold rounded-2xl py-3.5 px-6 text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5 shadow-lg">
+                <span>Mulai Petualangan</span>
+                <span>🚀</span>
+              </button>
+              <span class="text-[11px] font-bold text-sogan/75 mt-2">
+                🎵 Musik latar gamelan Nusantara otomatis aktif saat petualangan dimulai
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         2. LAYAR CERITA MISI (STORYLINE)
+         ========================================================== -->
+    <section id="screen-story" class="hidden screen-enter w-full max-w-3xl mx-auto">
+      <div class="parchment-card rounded-3xl p-5 sm:p-8">
+        <div class="flex justify-center -mt-10 sm:-mt-12 mb-5">
+          <div class="wood-board rounded-2xl px-6 sm:px-9 py-2.5 inline-flex items-center gap-2.5">
+            <span class="wood-nail top-2 left-2"></span>
+            <span class="wood-nail top-2 right-2"></span>
+            <span class="wood-nail bottom-2 left-2"></span>
+            <span class="wood-nail bottom-2 right-2"></span>
+            <span class="text-2xl">📜</span>
+            <h2 class="font-display font-bold text-emas-light text-xl sm:text-2xl">Misi Festival Batik</h2>
+          </div>
+        </div>
+
+        <!-- Ilustrasi Festival Batik Pekalongan -->
+        <div class="rounded-2xl overflow-hidden border-2 border-emas/75 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-200 mb-5 relative h-44 sm:h-52 flex items-end justify-center shadow-inner">
+          <svg viewBox="0 0 640 220" class="w-full h-full" preserveAspectRatio="xMidYMax slice">
+            <circle cx="545" cy="50" r="30" fill="#F6C453" opacity="0.9"/>
+            <g fill="#FFFFFF" opacity="0.88">
+              <ellipse cx="110" cy="48" rx="34" ry="14"/><ellipse cx="135" cy="42" rx="26" ry="16"/>
+              <ellipse cx="380" cy="40" rx="30" ry="12"/><ellipse cx="402" cy="36" rx="22" ry="14"/>
+            </g>
+            <!-- Menara Syahbandar Pekalongan -->
+            <rect x="462" y="64" width="56" height="146" fill="#FDF6E7" stroke="#5D3A1A" stroke-width="3"/>
+            <path d="M454 67 Q490 22 526 67 Z" fill="#1E3A5F" stroke="#5D3A1A" stroke-width="3"/>
+            <rect x="479" y="100" width="22" height="32" rx="10" fill="#1E3A5F"/>
+            <rect x="479" y="150" width="22" height="36" rx="10" fill="#5D3A1A"/>
+            <!-- Pendopo Kampung Batik -->
+            <path d="M68 120 L175 68 L282 120 Z" fill="#7C4F26" stroke="#3B230E" stroke-width="3"/>
+            <rect x="90" y="120" width="170" height="90" fill="#F2E3C6" stroke="#5D3A1A" stroke-width="3"/>
+            <rect x="148" y="150" width="54" height="60" fill="#5D3A1A"/>
+            <!-- Hiasan kain batik -->
+            <path d="M276 110 Q365 135 458 102" fill="none" stroke="#5D3A1A" stroke-width="2.5"/>
+            <polygon points="300,115 322,120 310,145" fill="#D99B26"/>
+            <polygon points="340,122 362,123 351,149" fill="#1E3A5F"/>
+            <polygon points="380,121 402,118 392,145" fill="#7C4F26"/>
+            <polygon points="418,113 440,107 431,135" fill="#7E22CE"/>
+            <rect x="0" y="195" width="640" height="30" fill="#8C6239"/>
+            <!-- Karakter Petualang -->
+            <g transform="translate(268, 118)">
+              <circle cx="32" cy="24" r="18" fill="#F5C69C" stroke="#3B230E" stroke-width="2.5"/>
+              <path d="M14 20 Q20 2 35 6 Q48 4 50 20 Q42 12 30 14 Q20 12 14 20 Z" fill="#3B230E"/>
+              <circle cx="26" cy="24" r="2.2" fill="#261507"/>
+              <circle cx="38" cy="24" r="2.2" fill="#261507"/>
+              <path d="M27 32 Q32 37 37 32" fill="none" stroke="#3B230E" stroke-width="2" stroke-linecap="round"/>
+              <rect x="16" y="42" width="32" height="36" rx="8" fill="#5D3A1A" stroke="#3B230E" stroke-width="2.5"/>
+              <circle cx="26" cy="54" r="3" fill="#F6C453"/>
+              <circle cx="38" cy="54" r="3" fill="#F6C453"/>
+              <circle cx="32" cy="65" r="3" fill="#F6C453"/>
+            </g>
+          </svg>
+          <span class="absolute bottom-2.5 right-3 bg-sogan/95 text-emas-light text-xs font-bold px-3 py-1 rounded-full border border-emas/65">
+            📍 Kota Batik Pekalongan
+          </span>
+        </div>
+
+        <!-- Narasi Cerita Personalisasi -->
+        <div class="bg-white/85 border-2 border-dashed border-emas rounded-2xl p-5 sm:p-6 mb-5 text-sogan-dark leading-relaxed text-base sm:text-lg font-bold space-y-3">
+          <p id="storyGreetingText">
+            Halo Petualang! Kota Pekalongan sedang mempersiapkan Festival Batik dan Budaya.
+          </p>
+          <p>
+            Namun, berbagai perlengkapan festival di <strong>Kampung Batik</strong>, <strong>Pasar Tradisional</strong>, <strong>Alun-Alun Kota</strong>, hingga <strong>Tugu Utama Festival</strong> mengalami kerusakan! Bantulah warga menyelesaikannya menggunakan pengetahuan matematika tentang <strong>Tabung, Kerucut, dan Bola</strong>.
+          </p>
+        </div>
+
+        <!-- Aturan Main Penting (Anti-Spoiler & Ketuntasan 3/3) -->
+        <div class="bg-indigoBatik/10 border-2 border-indigoBatik/35 rounded-2xl p-4 mb-6 text-xs sm:text-sm font-bold text-indigoBatik space-y-1.5">
+          <div class="font-display font-bold text-sm sm:text-base text-indigoBatik flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Aturan Tantangan Kota Batik:</span>
+          </div>
+          <p>• Setiap level berisi <strong>3 soal</strong>. Saat menjawab soal, jawabanmu akan dicatat secara rahasia tanpa langsung membuka kunci jawaban.</p>
+          <p>• Kamu <strong>wajib menjawab benar semua (3/3 soal)</strong> pada sebuah level untuk lulus, memperoleh <strong>+30 Poin</strong>, dan membuka level berikutnya!</p>
+          <p>• Jika belum benar semua (0/3, 1/3, atau 2/3), nyawamu berkurang 1 ❤️ dan kamu harus <strong>mengulang level tersebut</strong> dari soal ke-1.</p>
+        </div>
+
+        <div class="flex justify-center">
+          <button onclick="navigateTo('map')" class="game-btn btn-gold rounded-2xl px-8 sm:px-10 py-3.5 text-lg sm:text-xl font-bold flex items-center gap-2.5">
+            <span>Lanjut ke Peta Misi</span>
+            <span>🗺️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         3. PETA 4 LEVEL BERURUTAN
+         ========================================================== -->
+    <section id="screen-map" class="hidden screen-enter w-full">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button onclick="navigateTo('story')" class="game-btn btn-sogan rounded-xl px-4 py-2 text-sm font-bold flex items-center gap-1.5">
+          <span>📜</span>
+          <span>Cerita Misi</span>
+        </button>
+
+        <div class="wood-board rounded-2xl px-6 py-2 inline-flex items-center gap-2">
+          <span class="wood-nail top-1.5 left-1.5"></span>
+          <span class="wood-nail top-1.5 right-1.5"></span>
+          <span class="text-xl">🗺️</span>
+          <h2 class="font-display font-bold text-emas-light text-lg sm:text-2xl">Peta 4 Level Misi</h2>
+        </div>
+
+        <button onclick="openRecapModal()" class="game-btn btn-indigo rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>📊</span>
+          <span>Rekap Data</span>
+        </button>
+      </div>
+
+      <div class="parchment-card rounded-3xl p-5 sm:p-7">
+        <p class="text-center text-sogan font-bold text-sm sm:text-base mb-6">
+          Tuntaskan ke-4 level secara berurutan (wajib benar 3/3 pada setiap level) untuk menyelamatkan Festival Batik Pekalongan!
+        </p>
+
+        <!-- Grid 4 Level -->
+        <div id="mapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Diisi otomatis via JS -->
+        </div>
+
+        <!-- Koleksi 4 Lencana -->
+        <div class="mt-6 bg-perkamen-dark/85 border-2 border-emas/60 rounded-2xl p-4">
+          <div class="text-center font-display font-bold text-sogan-dark text-sm sm:text-base mb-3">
+            🏅 Koleksi Lencana Kehormatan (<span id="mapBadgeCount">0</span>/4 Terkumpul)
+          </div>
+          <div id="mapBadgesRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+
+        <!-- Banner Ending jika 4 Level Lulus -->
+        <div id="mapEndingBanner" class="hidden mt-6 rounded-2xl bg-gradient-to-r from-sogan via-emas to-sogan-light p-5 text-center border-2 border-sogan-dark shadow-lg">
+          <p class="font-display font-bold text-white text-lg sm:text-xl mb-3">
+            🎉 Seluruh 4 Level Berhasil Dituntaskan dengan Sempurna!
+          </p>
+          <button onclick="showEndingScreen()" class="game-btn btn-gold rounded-2xl px-7 py-3 text-base sm:text-lg font-bold inline-flex items-center gap-2">
+            <span>Lihat Sertifikat & Perayaan Akhir</span>
+            <span>🏆</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         4. GAMEPLAY SOAL (ANTI-SPOILER: TANPA BOCORAN KUNCI/SKOR TENGAH LEVEL)
+         ========================================================== -->
+    <section id="screen-quiz" class="hidden screen-enter w-full max-w-4xl mx-auto">
+      <!-- Bar Header Level -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+        <button onclick="navigateTo('map')" class="game-btn btn-sogan rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>←</span>
+          <span>Peta Misi</span>
+        </button>
+
+        <div class="bg-sogan border-2 border-emas rounded-xl px-5 py-1.5 text-center shadow-md">
+          <div id="quizLevelTitle" class="font-display font-bold text-emas-light text-sm sm:text-base">Level 1: Kampung Batik</div>
+          <div id="quizProgressText" class="text-[11px] sm:text-xs text-perkamen font-bold">Soal 1 dari 3</div>
+        </div>
+
+        <div class="bg-perkamen border-2 border-emas rounded-xl px-3.5 py-1.5 flex items-center gap-1.5 shadow-md">
+          <span class="text-xs font-extrabold text-indigoBatik">🔒 Evaluasi di Akhir Level</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar Langkah Soal (1/3 -> 2/3 -> 3/3) -->
+      <div class="w-full h-3 bg-indigo-dark/85 rounded-full overflow-hidden border border-emas/65 mb-5">
+        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-emas to-emas-light transition-all duration-500 rounded-full" style="width: 33%"></div>
+      </div>
+
+      <!-- Kartu Soal -->
+      <div class="parchment-card rounded-3xl p-5 sm:p-7">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mb-6">
+          <!-- Diagram Ilustrasi SVG Bangun Ruang + Ukuran -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-amber-50 to-orange-100/75 border-2 border-emas/65 rounded-2xl p-4 shadow-inner min-h-[210px]">
+            <div id="quizIllustration" class="w-full flex justify-center"></div>
+            <span id="quizShapeTag" class="mt-2 text-xs font-extrabold text-sogan-dark bg-perkamen border border-emas px-3 py-0.5 rounded-full">
+              Tabung • Volume
+            </span>
+          </div>
+
+          <!-- Teks Soal Kontekstual -->
+          <div class="md:col-span-7 flex flex-col justify-center">
+            <span class="inline-block self-start bg-indigoBatik text-emas-light font-display font-bold text-xs px-3 py-1 rounded-full mb-3">
+              ❓ MISI PERBAIKAN FESTIVAL
+            </span>
+            <h3 id="quizQuestionText" class="text-sogan-dark font-extrabold text-lg sm:text-xl leading-relaxed">
+              Memuat soal...
+            </h3>
+          </div>
+        </div>
+
+        <!-- 4 Pilihan Jawaban (A, B, C, D) -->
+        <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Diisi otomatis via JS -->
+        </div>
+
+        <!-- Panel Konfirmasi Netral (Tidak membocorkan benar/salah) -->
+        <div id="quizNeutralNotice" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 border-indigoBatik bg-indigoBatik/10 pop-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl sm:text-3xl leading-none">📝</div>
+              <div>
+                <h4 class="font-display font-bold text-base sm:text-lg text-indigoBatik">
+                  Jawabanmu telah dicatat!
+                </h4>
+                <p id="quizNeutralSubtext" class="text-xs sm:text-sm font-bold text-sogan-dark/85">
+                  Lanjutkan ke soal berikutnya. Hasil ketuntasan level akan diperiksa setelah semua 3 soal selesai.
+                </p>
+              </div>
+            </div>
+
+            <button id="nextQuestionBtn" onclick="handleNextStep()" class="game-btn btn-gold rounded-xl px-6 py-3 text-base font-bold shrink-0 flex items-center justify-center gap-2">
+              <span id="nextQuestionBtnLabel">Soal Berikutnya ➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         5. LAYAR EVALUASI AKHIR LEVEL (SETELAH 3 SOAL DIJAWAB)
+         ========================================================== -->
+    <section id="screen-evaluation" class="hidden screen-enter w-full max-w-2xl mx-auto">
+      <div id="evalCard" class="parchment-card rounded-3xl p-6 sm:p-8 text-center border-4">
+        <div id="evalEmoji" class="text-5xl sm:text-6xl mb-3 pop-in">🎉</div>
+
+        <div class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3" id="evalStatusPill">
+          HASIL EVALUASI LEVEL
+        </div>
+
+        <h2 id="evalTitle" class="font-display font-bold text-2xl sm:text-3xl mb-2">
+          Hebat! Semua 3/3 soal pada level ini benar!
+        </h2>
+
+        <p id="evalMessage" class="text-sogan-dark font-bold text-sm sm:text-base max-w-lg mx-auto mb-5 leading-relaxed">
+          Selamat! Kamu telah menuntaskan level ini dengan sempurna.
+        </p>
+
+        <!-- Ringkasan Skor Ketuntasan Level (Tanpa membocorkan nomor soal salah) -->
+        <div class="grid grid-cols-2 gap-3.5 max-w-md mx-auto mb-6">
+          <div class="bg-white/90 border-2 border-emas rounded-2xl p-3.5 shadow-inner">
+            <div class="text-xs font-extrabold text-sogan/75">Jawaban Benar</div>
+            <div id="evalScoreFraction" class="font-display font-bold text-2xl sm:text-3xl text-indigoBatik mt-1">
+              3 / 3
+            </div>
+          </div>
+
+          <div class="bg-white/90 border-2 border-emas rounded-2xl p-3.5 shadow-inner">
+            <div class="text-xs font-extrabold text-sogan/75">Sisa Nyawa</div>
+            <div id="evalLivesDisplay" class="text-xl sm:text-2xl mt-1.5 tracking-wider">
+              ❤️❤️❤️
+            </div>
+          </div>
+        </div>
+
+        <!-- Lencana Jika Lulus -->
+        <div id="evalBadgeBox" class="hidden bg-perkamen-dark border-2 border-emas rounded-2xl p-4 max-w-md mx-auto mb-6">
+          <div class="text-xs font-extrabold text-sogan uppercase tracking-wider mb-1">🏅 Lencana Baru Diperoleh</div>
+          <div id="evalBadgeName" class="font-display font-bold text-lg sm:text-xl text-sogan-dark">
+            Lencana Pengrajin Tabung (+30 Poin)
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Evaluasi -->
+        <div id="evalActions" class="flex flex-wrap items-center justify-center gap-3">
+          <!-- Diisi dinamis via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         6. LAYAR PERAYAAN AKHIR (FESTIVAL BERHASIL)
+         ========================================================== -->
+    <section id="screen-ending" class="hidden screen-enter w-full max-w-3xl mx-auto relative z-20">
+      <div class="parchment-card rounded-3xl p-6 sm:p-9 text-center border-4 border-emas">
+        <div class="text-5xl sm:text-6xl mb-2 pop-in">🎉🏆🎊</div>
+
+        <div class="wood-board rounded-2xl px-6 sm:px-9 py-3 inline-block mb-4">
+          <span class="wood-nail top-2 left-2"></span>
+          <span class="wood-nail top-2 right-2"></span>
+          <span class="wood-nail bottom-2 left-2"></span>
+          <span class="wood-nail bottom-2 right-2"></span>
+          <h2 class="font-display font-bold text-emas-light text-2xl sm:text-3xl">
+            Festival Berhasil!
+          </h2>
+        </div>
+
+        <!-- Sertifikat Kelulusan Beridentitas -->
+        <div class="bg-white/95 border-2 border-emas rounded-2xl p-5 mb-5 shadow-inner">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-emas mb-1">
+            SERTIFIKAT PAHLAWAN FESTIVAL BATIK PEKALONGAN
+          </div>
+          <h3 id="certPlayerName" class="font-display font-bold text-2xl sm:text-3xl text-indigoBatik">
+            Nama Siswa
+          </h3>
+          <p id="certPlayerMeta" class="text-sm font-extrabold text-sogan mt-0.5">
+            SMP Negeri 1 Pekalongan • Kelas IX
+          </p>
+          <p class="text-xs sm:text-sm font-bold text-sogan-dark/85 max-w-xl mx-auto mt-3">
+            Telah berhasil menuntaskan seluruh 4 Level (12 Soal Bangun Ruang Sisi Lengkung: Tabung, Kerucut, dan Bola) dengan ketuntasan 100% dan menyelamatkan Festival Batik & Budaya Kota Pekalongan.
+          </p>
+        </div>
+
+        <!-- Ringkasan Skor, Nyawa, & Status Sync -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+          <div class="bg-white/90 border-2 border-emas rounded-2xl p-3.5">
+            <div class="text-xs font-bold uppercase text-sogan/75">Skor Akhir</div>
+            <div class="font-display font-bold text-3xl text-emas mt-1">
+              <span id="endingTotalScore">120</span><span class="text-base text-sogan/70"> / 120</span>
+            </div>
+          </div>
+
+          <div class="bg-white/90 border-2 border-red-300 rounded-2xl p-3.5">
+            <div class="text-xs font-bold uppercase text-sogan/75">Sisa Nyawa</div>
+            <div id="endingLives" class="text-2xl mt-1.5 tracking-wider">❤️❤️❤️</div>
+          </div>
+
+          <div class="bg-white/90 border-2 border-indigoBatik/40 rounded-2xl p-3.5">
+            <div class="text-xs font-bold uppercase text-sogan/75">Status Data</div>
+            <div id="endingSyncStatus" class="font-display font-bold text-sm sm:text-base text-green-700 mt-2">
+              ✓ Tersimpan Lokal
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Lencana Kehormatan -->
+        <div class="bg-perkamen-dark/85 border-2 border-emas/75 rounded-2xl p-4 mb-6">
+          <div class="font-display font-bold text-sogan-dark text-sm sm:text-base mb-3">
+            🏅 4 Lencana Kehormatan Terkumpul
+          </div>
+          <div id="endingBadgesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Akhir: Email, Rekap Data, & Main Lagi -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="sendResultViaEmail()" class="game-btn btn-indigo rounded-2xl px-5 py-3 text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>📧</span>
+            <span>Kirim Hasil ke Email</span>
+          </button>
+          <button onclick="openRecapModal()" class="game-btn btn-sogan rounded-2xl px-5 py-3 text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>📊</span>
+            <span>Rekap Data</span>
+          </button>
+          <button onclick="resetGameToIntro()" class="game-btn btn-gold rounded-2xl px-6 py-3 text-base sm:text-lg font-bold flex items-center gap-2">
+            <span>🔄</span>
+            <span>Main Lagi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       MODAL PENGATURAN GURU (GOOGLE DRIVE / APPS SCRIPT & EMAIL)
+       ============================================================ -->
+  <div id="modalTeacher" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="parchment-card pop-in rounded-3xl max-w-2xl w-full p-5 sm:p-7 border-4 border-emas my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-sogan-dark flex items-center gap-2">
+          <span>⚙️</span>
+          <span>Pengaturan Guru (Drive & Email)</span>
+        </h3>
+        <button onclick="closeTeacherModal()" class="game-btn btn-sogan rounded-xl px-3 py-1 text-sm font-bold">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold text-sogan mb-4">
+        Hubungkan game ini ke <strong>Google Sheets di Google Drive</strong> menggunakan Google Apps Script Web App agar setiap percobaan & kelulusan siswa otomatis tercatat, serta atur alamat email tujuan laporan.
+      </p>
+
+      <div class="space-y-4">
+        <div>
+          <label for="inputTeacherEmail" class="block text-xs sm:text-sm font-extrabold text-sogan-dark mb-1">
+            Alamat Email Tujuan Guru
+          </label>
+          <input
+            type="email"
+            id="inputTeacherEmail"
+            placeholder="za3811222@gmail.com"
+            class="w-full rounded-xl border-2 border-emas bg-white px-3.5 py-2 text-sm font-bold text-sogan-dark focus:outline-none focus:border-indigoBatik"
+          />
+        </div>
+
+        <div>
+          <label for="inputScriptUrl" class="block text-xs sm:text-sm font-extrabold text-sogan-dark mb-1">
+            URL Web App Google Apps Script (Opsional untuk Auto-Sync Google Drive)
+          </label>
+          <input
+            type="url"
+            id="inputScriptUrl"
+            placeholder="https://script.google.com/macros/s/XXXXX/exec"
+            class="w-full rounded-xl border-2 border-emas bg-white px-3.5 py-2 text-sm font-bold text-sogan-dark focus:outline-none focus:border-indigoBatik"
+          />
+        </div>
+
+        <!-- Panduan & Kode Apps Script Siap Salin -->
+        <div class="bg-indigoBatik/10 border-2 border-indigoBatik/35 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-display font-bold text-xs sm:text-sm text-indigoBatik">
+              📋 Kode Google Apps Script Siap Salin (Google Sheets -> Ekstensi -> Apps Script)
+            </span>
+            <button type="button" onclick="copyAppsScriptCode()" id="copyScriptBtn" class="game-btn btn-indigo rounded-lg px-3 py-1 text-xs font-bold">
+              Salin Kode
+            </button>
+          </div>
+          <pre id="appsScriptCodeBlock" class="bg-indigo-dark text-perkamen text-[11px] p-3 rounded-xl overflow-x-auto leading-relaxed font-mono select-all">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Waktu", "Nama Lengkap", "Asal Sekolah", "Kelas", "Status", "Detail Level", "Skor", "Sisa Nyawa"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.timestamp || new Date().toLocaleString("id-ID"),
+    data.name || "",
+    data.school || "",
+    data.grade || "",
+    data.status || "",
+    data.levelDetail || "",
+    data.score || 0,
+    data.lives || 0
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ result: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          <p class="text-[11px] font-bold text-sogan-dark/80 mt-2">
+            Cara deploy: Buat Google Spreadsheet baru di Google Drive &rarr; klik <strong>Ekstensi &gt; Apps Script</strong> &rarr; tempel kode di atas &rarr; klik <strong>Terapkan (Deploy) &gt; Deployment baru &gt; Aplikasi Web</strong> &rarr; atur "Yang memiliki akses" ke <strong>Siapa saja (Anyone)</strong> &rarr; salin URL-nya ke kolom di atas.
+          </p>
+        </div>
+
+        <div id="teacherSavedToast" class="hidden rounded-xl bg-green-100 border border-green-500 px-4 py-2 text-xs sm:text-sm font-extrabold text-green-800 text-center">
+          ✅ Pengaturan Guru berhasil disimpan!
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeTeacherModal()" class="game-btn btn-sogan rounded-xl px-5 py-2.5 text-sm font-bold">
+            Tutup
+          </button>
+          <button type="button" onclick="saveTeacherSettings()" class="game-btn btn-gold rounded-xl px-6 py-2.5 text-sm font-bold">
+            Simpan Pengaturan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL REKAP DATA PEMAIN (CSV & SALIN KE GOOGLE SHEETS)
+       ============================================================ -->
+  <div id="modalRecap" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card pop-in rounded-3xl max-w-4xl w-full p-5 sm:p-7 border-4 border-emas max-h-[90vh] flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-sogan-dark flex items-center gap-2">
+          <span>📊</span>
+          <span>Rekap Data Pemain (Tersimpan di Perangkat)</span>
+        </h3>
+        <button onclick="closeRecapModal()" class="game-btn btn-sogan rounded-xl px-3 py-1 text-sm font-bold">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <button onclick="downloadRecapCsv()" class="game-btn btn-gold rounded-xl px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>⬇️</span>
+          <span>Unduh CSV</span>
+        </button>
+        <button onclick="copyRecapForSheets()" id="copyRecapBtn" class="game-btn btn-indigo rounded-xl px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>📋</span>
+          <span>Salin Data untuk Google Sheets</span>
+        </button>
+        <span id="recapFeedbackToast" class="text-xs font-extrabold text-green-700 hidden"></span>
+      </div>
+
+      <div class="overflow-auto rounded-2xl border-2 border-emas/65 bg-white flex-1">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-sogan text-emas-light font-display sticky top-0">
+            <tr>
+              <th class="p-2.5 border-b border-emas/40">Waktu</th>
+              <th class="p-2.5 border-b border-emas/40">Nama Lengkap</th>
+              <th class="p-2.5 border-b border-emas/40">Asal Sekolah</th>
+              <th class="p-2.5 border-b border-emas/40">Kelas</th>
+              <th class="p-2.5 border-b border-emas/40">Status</th>
+              <th class="p-2.5 border-b border-emas/40">Detail</th>
+              <th class="p-2.5 border-b border-emas/40">Skor</th>
+              <th class="p-2.5 border-b border-emas/40">Nyawa</th>
+            </tr>
+          </thead>
+          <tbody id="recapTableBody" class="divide-y divide-emas/25 font-bold text-sogan-dark">
+            <!-- Diisi via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer & Strip Batik Parang Bawah -->
+  <footer class="relative z-10 text-center py-3 px-4 text-perkamen/75 text-xs font-semibold">
+    MISI GEOMETRI: Petualangan di Kota Batik • Bangun Ruang Sisi Lengkung (SMP Kelas IX)
+  </footer>
+  <div class="parang-strip h-3 w-full border-t-2 border-emas/65 shrink-0"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT: AUDIO GAMELAN PENTATONIK, 12 SOAL, & LOGIKA ANTI-SPOILER
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       1. AUDIO ENGINE: MUSIK GAMELAN PENTATONIK (BGM) & SFX NETRAL
+       ============================================================ */
+    let audioCtx = null;
+    let bgmEnabled = true;
+    let sfxEnabled = true;
+    let bgmIntervalId = null;
+    let bgmStepIndex = 0;
+
+    // Tangga nada Pelog / Slendro lembut (Hz): C4, D4, E4, G4, A4, C5, D5, E5
+    const GAMELAN_SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+    const GAMELAN_MELODY = [0, 2, 3, 5, 4, 3, 2, 1, 0, 3, 4, 5, 7, 5, 4, 3];
+    const GAMELAN_BASS   = [0, -1, 3, -1, 0, -1, 2, -1, 0, -1, 3, -1, 4, -1, 3, -1];
+
+    function initAudioContext() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        // Fallback aman
+      }
+      return audioCtx;
+    }
+
+    function playGamelanNote(freq, duration, volume = 0.045, type = 'sine') {
+      const ctx = initAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        // Harmonik metalofon saron/gender lembut
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = ctx.createGain();
+        overtoneGain.gain.setValueAtTime(volume * 0.25, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.6);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration + 0.03);
+        overtone.stop(now + duration + 0.03);
+      } catch (e) {}
+    }
+
+    function startBgmLoop() {
+      if (!bgmEnabled) return;
+      initAudioContext();
+      if (bgmIntervalId) return;
+
+      bgmIntervalId = setInterval(() => {
+        if (!bgmEnabled) return;
+        const noteIdx = GAMELAN_MELODY[bgmStepIndex % GAMELAN_MELODY.length];
+        const bassIdx = GAMELAN_BASS[bgmStepIndex % GAMELAN_BASS.length];
+
+        playGamelanNote(GAMELAN_SCALE[noteIdx], 0.9, 0.04, 'sine');
+        if (bassIdx >= 0) {
+          // Gong / Kenong rendah lembut
+          playGamelanNote(GAMELAN_SCALE[bassIdx] * 0.5, 1.4, 0.05, 'triangle');
+        }
+        bgmStepIndex++;
+      }, 620);
+    }
+
+    function stopBgmLoop() {
+      if (bgmIntervalId) {
+        clearInterval(bgmIntervalId);
+        bgmIntervalId = null;
+      }
+    }
+
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      document.getElementById('bgmStatusLabel').textContent = bgmEnabled ? 'Musik: ON' : 'Musik: OFF';
+      if (bgmEnabled) {
+        startBgmLoop();
+      } else {
+        stopBgmLoop();
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfxStatusLabel').textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+      if (sfxEnabled) playSfx('neutral');
+    }
+
+    function playSfx(kind) {
+      if (!sfxEnabled) return;
+      const ctx = initAudioContext();
+      if (!ctx) return;
+
+      const beep = (freq, dur, offset = 0, type = 'triangle', vol = 0.12) => {
+        try {
+          const now = ctx.currentTime + offset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      };
+
+      if (kind === 'neutral') {
+        // Suara klik netral (identik untuk semua opsi agar tidak membocorkan kunci)
+        beep(520, 0.08, 0, 'triangle', 0.11);
+        beep(660, 0.07, 0.04, 'sine', 0.08);
+      } else if (kind === 'pass') {
+        // Fanfare menang saat lulus level 3/3 benar
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          beep(f, i === 3 ? 0.35 : 0.13, i * 0.1, 'triangle', 0.15);
+        });
+      } else if (kind === 'retry') {
+        // Gong peringatan lembut saat level belum 3/3 benar
+        beep(220, 0.45, 0, 'sine', 0.16);
+        beep(196, 0.55, 0.18, 'triangle', 0.13);
+      }
+    }
+
+    /* ============================================================
+       2. ILUSTRASI SVG BANGUN RUANG + LABEL UKURAN (12 SOAL)
+       ============================================================ */
+    const ILLUSTRATIONS = {
+      // L1-Q1: Tabung r=7 cm, t=20 cm
+      l1q1: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M50 48 L50 136 A45 15 0 0 0 140 136 L140 48 Z" fill="#7C4F26" stroke="#3B230E" stroke-width="3"/>
+          <ellipse cx="95" cy="48" rx="45" ry="15" fill="#5D3A1A" stroke="#3B230E" stroke-width="3"/>
+          <ellipse cx="95" cy="50" rx="38" ry="11" fill="#1E3A5F"/>
+          <line x1="95" y1="50" x2="138" y2="50" stroke="#F6C453" stroke-width="2.5"/>
+          <circle cx="95" cy="50" r="3" fill="#F6C453"/>
+          <text x="102" y="43" font-size="11" font-weight="800" fill="#FDE047">r = 7 cm</text>
+          <line x1="148" y1="48" x2="148" y2="136" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="152" y="96" font-size="11" font-weight="800" fill="#1E3A5F">t=20</text>
+        </svg>
+      `,
+      // L1-Q2: Tabung tertutup r=14 cm, t=10 cm
+      l1q2: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M44 54 L44 134 A51 15 0 0 0 146 134 L146 54 Z" fill="#D99B26" stroke="#3B230E" stroke-width="3"/>
+          <ellipse cx="95" cy="54" rx="51" ry="15" fill="#FDE68A" stroke="#3B230E" stroke-width="3"/>
+          <ellipse cx="95" cy="134" rx="51" ry="15" fill="none" stroke="#FFFBEB" stroke-dasharray="4 3" stroke-width="1.8"/>
+          <line x1="95" y1="54" x2="144" y2="54" stroke="#1E3A5F" stroke-width="2.5"/>
+          <circle cx="95" cy="54" r="3" fill="#1E3A5F"/>
+          <text x="100" y="48" font-size="11" font-weight="800" fill="#1E3A5F">r=14 cm</text>
+          <text x="150" y="98" font-size="11" font-weight="800" fill="#3B230E">t=10</text>
+        </svg>
+      `,
+      // L1-Q3: Drum malam tabung d=20 cm (r=10 cm), t=15 cm
+      l1q3: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M46 48 L46 134 A49 15 0 0 0 144 134 L144 48 Z" fill="#1E3A5F" stroke="#0C1A2E" stroke-width="3"/>
+          <ellipse cx="95" cy="48" rx="49" ry="15" fill="#60A5FA" stroke="#0C1A2E" stroke-width="3"/>
+          <line x1="46" y1="48" x2="144" y2="48" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="4 2"/>
+          <text x="95" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A5F">d = 20 cm</text>
+          <text x="149" y="96" font-size="11" font-weight="800" fill="#3B230E">t=15</text>
+        </svg>
+      `,
+      // L2-Q1: Caping kerucut r=7 cm, s=25 cm
+      l2q1: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M95 30 L30 126 A65 18 0 0 0 160 126 Z" fill="#E5B869" stroke="#5D3A1A" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="95" y1="126" x2="158" y2="126" stroke="#1E3A5F" stroke-width="2.5" stroke-dasharray="3 2"/>
+          <circle cx="95" cy="126" r="3" fill="#1E3A5F"/>
+          <text x="108" y="121" font-size="11" font-weight="800" fill="#1E3A5F">r=7 cm</text>
+          <text x="132" y="74" font-size="11" font-weight="800" fill="#7C2D12">s=25 cm</text>
+        </svg>
+      `,
+      // L2-Q2: Tumpeng kerucut r=14 cm, t=24 cm
+      l2q2: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <ellipse cx="95" cy="144" rx="66" ry="15" fill="#15803D" stroke="#14532D" stroke-width="2.5"/>
+          <path d="M95 26 L44 138 A51 14 0 0 0 146 138 Z" fill="#FACC15" stroke="#A16207" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="95" y1="30" x2="95" y2="138" stroke="#7C2D12" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="95" y1="138" x2="144" y2="138" stroke="#7C2D12" stroke-width="2.2"/>
+          <text x="99" y="90" font-size="11" font-weight="800" fill="#7C2D12">t=24</text>
+          <text x="102" y="133" font-size="11" font-weight="800" fill="#7C2D12">r=14</text>
+        </svg>
+      `,
+      // L2-Q3: Kerucut r=6 cm, t=8 cm
+      l2q3: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M95 34 L45 132 A50 15 0 0 0 145 132 Z" fill="#94A3B8" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="95" cy="132" rx="50" ry="15" fill="#CBD5E1" stroke="#334155" stroke-width="2.5"/>
+          <line x1="95" y1="36" x2="95" y2="132" stroke="#1E3A5F" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="95" y1="132" x2="143" y2="132" stroke="#1E3A5F" stroke-width="2.2"/>
+          <text x="99" y="88" font-size="11" font-weight="800" fill="#1E3A5F">t=8 cm</text>
+          <text x="102" y="127" font-size="11" font-weight="800" fill="#1E3A5F">r=6 cm</text>
+        </svg>
+      `,
+      // L3-Q1: Lampion bola r=21 cm
+      l3q1: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <line x1="95" y1="6" x2="95" y2="30" stroke="#5D3A1A" stroke-width="3.5"/>
+          <circle cx="95" cy="84" r="48" fill="#D99B26" stroke="#5D3A1A" stroke-width="3"/>
+          <ellipse cx="95" cy="84" rx="48" ry="14" fill="none" stroke="#FEF08A" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="95" y1="84" x2="141" y2="84" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="95" cy="84" r="3.5" fill="#FFFFFF"/>
+          <text x="100" y="78" font-size="11" font-weight="800" fill="#FFFFFF">r=21 cm</text>
+        </svg>
+      `,
+      // L3-Q2: Bola dekorasi r=21 cm
+      l3q2: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <circle cx="95" cy="88" r="50" fill="#7E22CE" stroke="#2E064F" stroke-width="3"/>
+          <ellipse cx="95" cy="88" rx="50" ry="16" fill="none" stroke="#F3E8FF" stroke-width="1.6" opacity="0.65"/>
+          <line x1="95" y1="88" x2="143" y2="88" stroke="#FDE047" stroke-width="2.5"/>
+          <circle cx="95" cy="88" r="3.5" fill="#FDE047"/>
+          <text x="100" y="81" font-size="11" font-weight="800" fill="#FDE047">r=21 cm</text>
+        </svg>
+      `,
+      // L3-Q3: Setengah bola pejal d=20 cm (r=10 cm)
+      l3q3: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M40 112 A55 55 0 0 1 150 112 Z" fill="#1E3A5F" stroke="#0C1A2E" stroke-width="3"/>
+          <ellipse cx="95" cy="112" rx="55" ry="15" fill="#60A5FA" stroke="#0C1A2E" stroke-width="3"/>
+          <line x1="40" y1="112" x2="150" y2="112" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="4 2"/>
+          <text x="95" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#3B230E">d = 20 cm (Pejal)</text>
+        </svg>
+      `,
+      // L4-Q1: Lampion gabungan tabung (r=7, t=10) + kerucut (r=7, t=6)
+      l4q1: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M58 84 L58 144 A37 12 0 0 0 132 144 L132 84 Z" fill="#1E3A5F" stroke="#0C1A2E" stroke-width="3"/>
+          <path d="M95 32 L58 84 A37 12 0 0 0 132 84 Z" fill="#D99B26" stroke="#422710" stroke-width="3" stroke-linejoin="round"/>
+          <text x="137" y="64" font-size="11" font-weight="800" fill="#7C2D12">t=6</text>
+          <text x="137" y="118" font-size="11" font-weight="800" fill="#1E3A5F">t=10</text>
+          <text x="95" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#3B230E">r = 7 cm</text>
+        </svg>
+      `,
+      // L4-Q2: Tugu gabungan tabung (r=7, t=12, dengan alas) + atap kerucut (r=7, s=10)
+      l4q2: `
+        <svg class="w-44 h-40" viewBox="0 0 190 175">
+          <path d="M56 78 L56 146 A39 12 0 0 0 134 146 L134 78 Z" fill="#7C4F26" stroke="#3B230E" stroke-width="3"/>
+          <path d="M95 22 L56 78 A39 12 0 0 0 134 78 Z" fill="#F6C453" stroke="#3B230E" stroke-width="3" stroke-linejoin="round"/>
+          <text x="130" y="50" font-size="11" font-weight="800" fill="#7C2D12">s=10</text>
+          <text x="138" y="116" font-size="11" font-weight="800" fill="#3B230E">t=12</text>
+          <text x="95" y="169" text-anchor="middle" font-size="11" font-weight="800" fill="#3B230E">r = 7 cm</text>
+        </svg>
+      `,
+      // L4-Q3: Perbandingan Volume Kerucut : Bola : Tabung (r=7, t=2r=14)
+      l4q3: `
+        <svg class="w-48 h-40" viewBox="0 0 220 170">
+          <!-- Kerucut -->
+          <path d="M40 52 L16 124 A24 8 0 0 0 64 124 Z" fill="#D99B26" stroke="#3B230E" stroke-width="2.5"/>
+          <text x="40" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#3B230E">Kerucut</text>
+          <!-- Bola -->
+          <circle cx="110" cy="96" r="28" fill="#7E22CE" stroke="#2E064F" stroke-width="2.5"/>
+          <text x="110" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#3B230E">Bola</text>
+          <!-- Tabung -->
+          <path d="M156 52 L156 124 A24 8 0 0 0 204 124 L204 52 Z" fill="#1E3A5F" stroke="#0C1A2E" stroke-width="2.5"/>
+          <ellipse cx="180" cy="52" rx="24" ry="8" fill="#60A5FA" stroke="#0C1A2E" stroke-width="2.5"/>
+          <text x="180" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#3B230E">Tabung</text>
+          <text x="110" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A5F">r = 7 cm, t = 2r = 14 cm</text>
+        </svg>
+      `
+    };
+
+    /* ============================================================
+       3. DATA 4 LEVEL & 12 SOAL TERVERIFIKASI MATEMATIS
+       ============================================================ */
+    const LEVELS = [
+      {
+        id: 0,
+        code: 'Level 1',
+        location: 'Kampung Batik',
+        focus: 'Tabung',
+        badgeName: 'Lencana Pengrajin Tabung',
+        badgeShort: 'Pengrajin Tabung',
+        badgeEmoji: '🏺',
+        colorClass: 'from-sky-700 to-indigoBatik',
+        questions: [
+          {
+            illustration: 'l1q1',
+            shapeTag: 'Tabung • Volume',
+            question: 'Wadah pewarna batik berbentuk tabung memiliki jari-jari r = 7 cm dan tinggi t = 20 cm (π = 22/7). Berapa volume larutan pewarna yang dapat ditampung?',
+            options: ['1.540 cm³', '2.156 cm³', '3.080 cm³', '4.312 cm³'],
+            correctIndex: 2
+          },
+          {
+            illustration: 'l1q2',
+            shapeTag: 'Tabung • Luas Permukaan Tertutup',
+            question: 'Sebuah wadah penyimpanan bahan batik berbentuk tabung tertutup memiliki jari-jari r = 14 cm dan tinggi t = 10 cm (π = 22/7). Berapa luas permukaan seluruh tabung tertutup tersebut?',
+            options: ['880 cm²', '1.496 cm²', '2.112 cm²', '2.464 cm²'],
+            correctIndex: 2
+          },
+          {
+            illustration: 'l1q3',
+            shapeTag: 'Tabung • Luas Selimut',
+            question: 'Drum lilin malam berbentuk tabung memiliki diameter d = 20 cm (r = 10 cm) dan tinggi t = 15 cm (π = 3,14). Berapa luas selimut drum malam tersebut?',
+            options: ['471 cm²', '942 cm²', '1.256 cm²', '1.570 cm²'],
+            correctIndex: 1
+          }
+        ]
+      },
+      {
+        id: 1,
+        code: 'Level 2',
+        location: 'Pasar Tradisional',
+        focus: 'Kerucut',
+        badgeName: 'Lencana Ahli Kerucut',
+        badgeShort: 'Ahli Kerucut',
+        badgeEmoji: '🔺',
+        colorClass: 'from-emas to-sogan',
+        questions: [
+          {
+            illustration: 'l2q1',
+            shapeTag: 'Kerucut • Luas Selimut',
+            question: 'Caping pengrajin batik berbentuk kerucut memiliki jari-jari r = 7 cm dan garis pelukis s = 25 cm (π = 22/7). Berapa luas selimut caping tersebut?',
+            options: ['350 cm²', '550 cm²', '704 cm²', '1.100 cm²'],
+            correctIndex: 1
+          },
+          {
+            illustration: 'l2q2',
+            shapeTag: 'Kerucut • Volume',
+            question: 'Tumpeng syukuran Festival Batik berbentuk kerucut memiliki jari-jari r = 14 cm dan tinggi t = 24 cm (π = 22/7). Berapa volume tumpeng tersebut?',
+            options: ['2.464 cm³', '4.928 cm³', '7.392 cm³', '14.784 cm³'],
+            correctIndex: 1
+          },
+          {
+            illustration: 'l2q3',
+            shapeTag: 'Kerucut • Garis Pelukis & Luas Total',
+            question: 'Cetakan ornamen berbentuk kerucut memiliki jari-jari r = 6 cm dan tinggi t = 8 cm (π = 3,14). Berapa panjang garis pelukis (s) dan luas permukaan total kerucut tersebut?',
+            options: [
+              's = 10 cm; L = 188,4 cm²',
+              's = 10 cm; L = 301,44 cm²',
+              's = 14 cm; L = 263,76 cm²',
+              's = 14 cm; L = 376,8 cm²'
+            ],
+            correctIndex: 1
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: 'Level 3',
+        location: 'Alun-Alun Kota',
+        focus: 'Bola',
+        badgeName: 'Lencana Master Bola',
+        badgeShort: 'Master Bola',
+        badgeEmoji: '🔮',
+        colorClass: 'from-purple-700 to-indigo-950',
+        questions: [
+          {
+            illustration: 'l3q1',
+            shapeTag: 'Bola • Luas Permukaan',
+            question: 'Lampion hias berbentuk bola di Alun-Alun Kota memiliki jari-jari r = 21 cm (π = 22/7). Berapa luas permukaan lampion bola tersebut?',
+            options: ['1.386 cm²', '2.772 cm²', '5.544 cm²', '9.702 cm²'],
+            correctIndex: 2
+          },
+          {
+            illustration: 'l3q2',
+            shapeTag: 'Bola • Volume',
+            question: 'Bola dekorasi raksasa untuk panggung seni memiliki jari-jari r = 21 cm (π = 22/7). Berapa volume bola dekorasi tersebut?',
+            options: ['19.404 cm³', '29.106 cm³', '38.808 cm³', '58.212 cm³'],
+            correctIndex: 2
+          },
+          {
+            illustration: 'l3q3',
+            shapeTag: 'Setengah Bola Pejal • Luas Permukaan',
+            question: 'Kubah miniatur berbentuk setengah bola pejal (padat) memiliki diameter d = 20 cm (r = 10 cm, π = 3,14). Berapa luas seluruh permukaan setengah bola pejal tersebut?',
+            options: ['628 cm²', '942 cm²', '1.256 cm²', '1.570 cm²'],
+            correctIndex: 1
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: 'Level 4 (Final)',
+        location: 'Tantangan Campuran',
+        focus: 'Gabungan Tabung, Kerucut, & Bola',
+        badgeName: 'Lencana Pahlawan Festival Batik',
+        badgeShort: 'Pahlawan Festival',
+        badgeEmoji: '👑',
+        colorClass: 'from-emas to-sogan-dark',
+        questions: [
+          {
+            illustration: 'l4q1',
+            shapeTag: 'Gabungan • Tabung + Kerucut',
+            question: 'Lampion gabungan terdiri dari tabung (r = 7 cm, t = 10 cm) yang di atasnya dipasang kerucut (r = 7 cm, t = 6 cm) dengan π = 22/7. Berapa volume total lampion gabungan tersebut?',
+            options: ['1.540 cm³', '1.848 cm³', '2.464 cm³', '3.080 cm³'],
+            correctIndex: 1
+          },
+          {
+            illustration: 'l4q2',
+            shapeTag: 'Gabungan • Tabung Beralas + Atap Kerucut',
+            question: 'Tugu miniatur festival terdiri dari tabung tertutup bagian alasnya (r = 7 cm, t = 12 cm) yang di atasnya dipasang atap kerucut berimpit (r = 7 cm, s = 10 cm) dengan π = 22/7. Berapa luas permukaan luar tugu tersebut?',
+            options: ['748 cm²', '902 cm²', '1.056 cm²', '1.210 cm²'],
+            correctIndex: 1
+          },
+          {
+            illustration: 'l4q3',
+            shapeTag: 'Perbandingan Volume • Kerucut : Bola : Tabung',
+            question: 'Sebuah kerucut, bola, dan tabung memiliki jari-jari yang sama yaitu r = 7 cm, serta tinggi kerucut dan tabung sama dengan diameter bola (t = 2r = 14 cm). Berapa perbandingan volume Kerucut : Bola : Tabung?',
+            options: ['1 : 2 : 3', '1 : 3 : 2', '2 : 3 : 4', '3 : 2 : 1'],
+            correctIndex: 0
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       4. STATE GAME, PENGATURAN GURU, & LOG REKAP PEMAIN
+       ============================================================ */
+    const STORAGE_LOGS_KEY = 'misi_geometri_player_logs_v2';
+    const STORAGE_CONFIG_KEY = 'misi_geometri_teacher_cfg_v2';
+
+    let teacherConfig = {
+      email: 'za3811222@gmail.com',
+      scriptUrl: ''
+    };
+
+    let playerIdentity = {
+      name: '',
+      school: '',
+      grade: 'Kelas IX'
+    };
+
+    let gameState = {
+      unlockedLevel: 0,
+      completedLevels: [false, false, false, false],
+      levelScores: [0, 0, 0, 0],
+      lives: 3
+    };
+
+    // State khusus pengerjaan 1 level (menyimpan jawaban tersembunyi tanpa membocorkan kunci)
+    let levelAttempt = {
+      levelId: 0,
+      questionIndex: 0,
+      selectedAnswers: [null, null, null],
+      currentAnswered: false
+    };
+
+    function loadTeacherConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          teacherConfig = {
+            email: parsed.email || 'za3811222@gmail.com',
+            scriptUrl: parsed.scriptUrl || ''
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveTeacherConfigToStorage() {
+      try {
+        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(teacherConfig));
+      } catch (e) {}
+    }
+
+    function getPlayerLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_LOGS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function appendPlayerLog(status, levelDetail) {
+      const entry = {
+        timestamp: new Date().toLocaleString('id-ID'),
+        name: playerIdentity.name,
+        school: playerIdentity.school,
+        grade: playerIdentity.grade,
+        status,
+        levelDetail,
+        score: getTotalPoints(),
+        lives: gameState.lives
+      };
+
+      // 1. Simpan ke localStorage
+      try {
+        const logs = getPlayerLogs();
+        logs.unshift(entry);
+        localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+      } catch (e) {}
+
+      // 2. Kirim otomatis ke Google Apps Script (Google Drive/Sheets) jika URL dikonfigurasi
+      if (teacherConfig.scriptUrl && teacherConfig.scriptUrl.trim().startsWith('http')) {
+        try {
+          fetch(teacherConfig.scriptUrl.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(entry)
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function getTotalPoints() {
+      return gameState.levelScores.reduce((acc, v) => acc + v, 0);
+    }
+
+    function renderHearts(count) {
+      const safe = Math.max(0, Math.min(3, count));
+      return '❤️'.repeat(safe) + '🖤'.repeat(3 - safe);
+    }
+
+    function updateHUD() {
+      document.getElementById('hudPlayerBadge').textContent = playerIdentity.name || 'Pemain';
+      document.getElementById('hudSchoolText').textContent = `${playerIdentity.school} • ${playerIdentity.grade}`;
+      document.getElementById('hudLives').textContent = renderHearts(gameState.lives);
+      document.getElementById('hudPoints').textContent = getTotalPoints();
+    }
+
+    /* ============================================================
+       5. NAVIGASI & FORM IDENTITAS AWAL
+       ============================================================ */
+    const SCREENS = ['intro', 'story', 'map', 'quiz', 'evaluation', 'ending'];
+
+    function navigateTo(screenName) {
+      stopConfetti();
+      SCREENS.forEach(s => {
+        const el = document.getElementById(`screen-${s}`);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('screen-enter');
+        }
+      });
+
+      const target = document.getElementById(`screen-${screenName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        void target.offsetWidth;
+        target.classList.add('screen-enter');
+      }
+
+      document.getElementById('topBar').classList.toggle('hidden', screenName === 'intro');
+      updateHUD();
+
+      if (screenName === 'map') renderMap();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleStartAdventure(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('inputPlayerName').value.trim();
+      const schoolVal = document.getElementById('inputPlayerSchool').value.trim();
+      const classVal = document.getElementById('inputPlayerClass').value.trim();
+      const errBox = document.getElementById('identityErrorBox');
+
+      if (!nameVal || !schoolVal || !classVal) {
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      playerIdentity = {
+        name: nameVal,
+        school: schoolVal,
+        grade: classVal
+      };
+
+      // Reset sesi permainan baru
+      gameState = {
+        unlockedLevel: 0,
+        completedLevels: [false, false, false, false],
+        levelScores: [0, 0, 0, 0],
+        lives: 3
+      };
+
+      // Aktifkan musik gamelan latar otomatis
+      if (bgmEnabled) startBgmLoop();
+      playSfx('neutral');
+
+      // Personalisasi cerita misi & catat log mulai bermain
+      document.getElementById('storyGreetingText').innerHTML =
+        `Halo <strong>${escapeHtml(playerIdentity.name)}</strong> dari <strong>${escapeHtml(playerIdentity.school)} (${escapeHtml(playerIdentity.grade)})</strong>! Kota Pekalongan sedang mempersiapkan Festival Batik dan Budaya.`;
+
+      appendPlayerLog('Mulai Bermain', 'Memulai Petualangan');
+      navigateTo('story');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* ============================================================
+       6. PETA 4 LEVEL BERURUTAN (TERKUNCI SAMPAI LEVEL SEBELUMNYA 3/3)
+       ============================================================ */
+    function renderMap() {
+      const grid = document.getElementById('mapGrid');
+      const badgesRow = document.getElementById('mapBadgesRow');
+      const completedCount = gameState.completedLevels.filter(Boolean).length;
+      const allDone = completedCount === 4;
+
+      document.getElementById('mapBadgeCount').textContent = completedCount;
+
+      grid.innerHTML = LEVELS.map((lvl, idx) => {
+        const isCompleted = gameState.completedLevels[idx];
+        const isUnlocked = idx <= gameState.unlockedLevel || isCompleted;
+
+        let statusBadge = '';
+        let buttonHtml = '';
+        let cardStyle = '';
+
+        if (isCompleted) {
+          statusBadge = `<span class="bg-green-100 text-green-800 border border-green-500 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">✓ Lulus (3/3)</span>`;
+          buttonHtml = `
+            <button onclick="startLevel(${idx})" class="w-full game-btn btn-indigo rounded-xl py-2.5 px-3 text-sm font-bold mt-auto">
+              Main Ulang (+30 Poin)
+            </button>`;
+          cardStyle = 'border-green-500/80 bg-gradient-to-b from-white to-green-50/70';
+        } else if (isUnlocked) {
+          statusBadge = `<span class="bg-amber-100 text-amber-900 border border-emas text-[11px] font-extrabold px-2.5 py-0.5 rounded-full animate-pulse">★ Terbuka</span>`;
+          buttonHtml = `
+            <button onclick="startLevel(${idx})" class="w-full game-btn btn-gold rounded-xl py-2.5 px-3 text-sm font-bold mt-auto">
+              Mulai Misi ➔
+            </button>`;
+          cardStyle = 'border-emas bg-white shadow-md';
+        } else {
+          statusBadge = `<span class="bg-stone-200 text-stone-600 border border-stone-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">🔒 Terkunci</span>`;
+          buttonHtml = `
+            <button disabled class="w-full rounded-xl py-2.5 px-3 text-sm font-display font-bold bg-stone-300 text-stone-500 border-2 border-stone-400 cursor-not-allowed mt-auto">
+              Lulus Level ${idx} Dulu
+            </button>`;
+          cardStyle = 'border-stone-300 bg-stone-100/85 opacity-80';
+        }
+
+        return `
+          <div class="rounded-2xl border-2 p-4 flex flex-col items-center text-center transition ${cardStyle}">
+            <div class="w-full flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-sogan text-emas-light">
+                ${lvl.code}
+              </span>
+              ${statusBadge}
+            </div>
+
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${lvl.colorClass} flex items-center justify-center text-3xl shadow-md border-2 border-perkamen mb-3 ${isUnlocked ? '' : 'grayscale opacity-60'}">
+              ${isUnlocked ? lvl.badgeEmoji : '🔒'}
+            </div>
+
+            <h3 class="font-display font-bold text-sogan-dark text-lg leading-tight mb-1">
+              ${lvl.location}
+            </h3>
+            <p class="text-xs font-bold text-sogan/85 mb-3">
+              Fokus: ${lvl.focus} (3 Soal)
+            </p>
+
+            <div class="w-full rounded-xl bg-perkamen border border-emas/45 px-2.5 py-1.5 text-xs font-bold text-sogan-dark mb-4">
+              🏅 ${lvl.badgeName}
+            </div>
+
+            ${buttonHtml}
+          </div>
+        `;
+      }).join('');
+
+      badgesRow.innerHTML = LEVELS.map((lvl, idx) => {
+        const earned = gameState.completedLevels[idx];
+        return `
+          <div class="rounded-xl border p-2.5 flex items-center gap-2 text-left transition ${
+            earned ? 'bg-white border-emas shadow-sm' : 'bg-white/45 border-sogan/20 opacity-60'
+          }">
+            <span class="text-2xl ${earned ? '' : 'grayscale'}">${lvl.badgeEmoji}</span>
+            <div class="leading-tight">
+              <div class="font-display font-bold text-xs text-sogan-dark">${lvl.badgeShort}</div>
+              <div class="text-[10px] font-bold ${earned ? 'text-green-700' : 'text-sogan/60'}">
+                ${earned ? 'Terkumpul ✓' : 'Belum Diraih'}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('mapEndingBanner').classList.toggle('hidden', !allDone);
+    }
+
+    /* ============================================================
+       7. GAMEPLAY SOAL ANTI-SPOILER (TIDAK MEMBERI TAHU BENAR/SALAH)
+       ============================================================ */
+    function startLevel(levelId) {
+      playSfx('neutral');
+      levelAttempt = {
+        levelId,
+        questionIndex: 0,
+        selectedAnswers: [null, null, null],
+        currentAnswered: false
+      };
+      navigateTo('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const level = LEVELS[levelAttempt.levelId];
+      const q = level.questions[levelAttempt.questionIndex];
+      const totalQ = level.questions.length;
+
+      levelAttempt.currentAnswered = false;
+
+      document.getElementById('quizLevelTitle').textContent = `${level.code}: ${level.location}`;
+      document.getElementById('quizProgressText').textContent = `Soal ${levelAttempt.questionIndex + 1} dari ${totalQ}`;
+
+      const pct = Math.round(((levelAttempt.questionIndex + 1) / totalQ) * 100);
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('quizIllustration').innerHTML = ILLUSTRATIONS[q.illustration] || '';
+      document.getElementById('quizShapeTag').textContent = q.shapeTag;
+      document.getElementById('quizQuestionText').textContent = q.question;
+
+      // Sembunyikan pemberitahuan pilihan sebelum pemain memilih
+      document.getElementById('quizNeutralNotice').classList.add('hidden');
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('quizOptions');
+      optionsContainer.innerHTML = q.options.map((optText, idx) => `
+        <button
+          type="button"
+          id="optBtn-${idx}"
+          onclick="selectAnswerNeutral(${idx})"
+          class="option-btn rounded-2xl p-3.5 sm:p-4 text-left flex items-center justify-between gap-3 w-full cursor-pointer"
+        >
+          <div class="flex items-center gap-3">
+            <span id="optLetter-${idx}" class="w-9 h-9 shrink-0 rounded-xl bg-sogan text-emas-light font-display font-bold text-base flex items-center justify-center shadow-sm">
+              ${labels[idx]}
+            </span>
+            <span class="font-bold text-sogan-dark text-base sm:text-lg leading-snug">
+              ${optText}
+            </span>
+          </div>
+          <span id="optChosenTag-${idx}" class="hidden shrink-0 bg-indigoBatik text-emas-light text-[11px] font-extrabold px-2.5 py-1 rounded-full">
+            ✓ Jawaban Dipilih
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function selectAnswerNeutral(selectedIdx) {
+      // Cegah perubahan jawaban setelah dikunci
+      if (levelAttempt.currentAnswered) return;
+      levelAttempt.currentAnswered = true;
+      levelAttempt.selectedAnswers[levelAttempt.questionIndex] = selectedIdx;
+
+      // SFX netral (sama untuk semua opsi)
+      playSfx('neutral');
+
+      // Tandai opsi secara netral tanpa warna hijau/merah
+      const level = LEVELS[levelAttempt.levelId];
+      const q = level.questions[levelAttempt.questionIndex];
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`optBtn-${idx}`);
+        const tag = document.getElementById(`optChosenTag-${idx}`);
+        const letter = document.getElementById(`optLetter-${idx}`);
+        if (!btn) return;
+
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer');
+
+        if (idx === selectedIdx) {
+          btn.classList.add('selected-neutral');
+          if (tag) tag.classList.remove('hidden');
+          if (letter) {
+            letter.classList.remove('bg-sogan', 'text-emas-light');
+            letter.classList.add('bg-indigoBatik', 'text-emas-light');
+          }
+        } else {
+          btn.classList.add('unselected-locked');
+        }
+      });
+
+      // Tampilkan pesan konfirmasi netral
+      const noticeBox = document.getElementById('quizNeutralNotice');
+      const nextBtnLabel = document.getElementById('nextQuestionBtnLabel');
+      const subtext = document.getElementById('quizNeutralSubtext');
+      const isLast = levelAttempt.questionIndex >= level.questions.length - 1;
+
+      if (isLast) {
+        nextBtnLabel.textContent = '🔍 Periksa Hasil Level';
+        subtext.textContent = 'Semua 3 soal di level ini sudah dijawab. Klik tombol untuk memeriksa ketuntasan level!';
+      } else {
+        nextBtnLabel.textContent = 'Soal Berikutnya ➡️';
+        subtext.textContent = 'Lanjutkan ke soal berikutnya. Hasil level diperiksa setelah ke-3 soal selesai.';
+      }
+
+      noticeBox.classList.remove('hidden');
+      setTimeout(() => {
+        noticeBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    function handleNextStep() {
+      playSfx('neutral');
+      const level = LEVELS[levelAttempt.levelId];
+      if (levelAttempt.questionIndex < level.questions.length - 1) {
+        levelAttempt.questionIndex++;
+        renderQuestion();
+      } else {
+        evaluateLevelResult();
+      }
+    }
+
+    /* ============================================================
+       8. EVALUASI AKHIR LEVEL (WAJIB BENAR SEMUA 3/3 UNTUK LULUS)
+       ============================================================ */
+    function evaluateLevelResult() {
+      const idx = levelAttempt.levelId;
+      const level = LEVELS[idx];
+
+      // Hitung jumlah jawaban benar (0, 1, 2, atau 3) tanpa membocorkan nomor soal mana yang salah
+      let correctCount = 0;
+      level.questions.forEach((q, qIdx) => {
+        if (levelAttempt.selectedAnswers[qIdx] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+
+      const card = document.getElementById('evalCard');
+      const emoji = document.getElementById('evalEmoji');
+      const pill = document.getElementById('evalStatusPill');
+      const title = document.getElementById('evalTitle');
+      const message = document.getElementById('evalMessage');
+      const fraction = document.getElementById('evalScoreFraction');
+      const livesDisp = document.getElementById('evalLivesDisplay');
+      const badgeBox = document.getElementById('evalBadgeBox');
+      const badgeName = document.getElementById('evalBadgeName');
+      const actions = document.getElementById('evalActions');
+
+      fraction.textContent = `${correctCount} / 3`;
+      card.classList.remove('border-green-500', 'border-amber-500', 'border-red-500');
+
+      if (correctCount === 3) {
+        // LULUS LEVEL 100% (3/3 BENAR)
+        playSfx('pass');
+
+        gameState.completedLevels[idx] = true;
+        // Cegah duplikasi skor: setiap level bernilai 30 poin (+10 per soal)
+        gameState.levelScores[idx] = 30;
+        if (idx + 1 < LEVELS.length && gameState.unlockedLevel < idx + 1) {
+          gameState.unlockedLevel = idx + 1;
+        }
+
+        appendPlayerLog('Lulus Level', `${level.code}: ${level.location} (3/3 Benar)`);
+
+        card.classList.add('border-green-500');
+        emoji.textContent = '🎉';
+        pill.textContent = `✓ ${level.code.toUpperCase()} TUNTAS`;
+        pill.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3 bg-green-100 text-green-800 border border-green-500';
+        title.textContent = '🎉 Hebat! Semua 3/3 soal pada level ini benar!';
+        title.className = 'font-display font-bold text-2xl sm:text-3xl mb-2 text-green-700';
+        message.textContent = idx < LEVELS.length - 1
+          ? `Luar biasa, ${playerIdentity.name}! Kamu memperoleh +30 Poin dan membuka ${LEVELS[idx + 1].code} (${LEVELS[idx + 1].location}).`
+          : `Sempurna, ${playerIdentity.name}! Seluruh 4 Level telah dituntaskan dengan skor maksimal 120!`;
+
+        livesDisp.textContent = renderHearts(gameState.lives);
+        badgeBox.classList.remove('hidden');
+        badgeName.textContent = `${level.badgeEmoji} ${level.badgeName} (+30 Poin)`;
+
+        if (idx < LEVELS.length - 1) {
+          actions.innerHTML = `
+            <button onclick="startLevel(${idx + 1})" class="game-btn btn-gold rounded-2xl px-7 py-3.5 text-base sm:text-lg font-bold">
+              ➡️ Lanjut ke ${LEVELS[idx + 1].code}
+            </button>
+            <button onclick="navigateTo('map')" class="game-btn btn-indigo rounded-2xl px-5 py-3.5 text-sm sm:text-base font-bold">
+              🗺️ Ke Peta Misi
+            </button>
+          `;
+        } else {
+          actions.innerHTML = `
+            <button onclick="showEndingScreen()" class="game-btn btn-gold rounded-2xl px-8 py-3.5 text-lg font-bold">
+              🏆 Lihat Perayaan Akhir
+            </button>
+          `;
+        }
+      } else {
+        // BELUM BENAR SEMUA (0/3, 1/3, ATAU 2/3) -> WAJIB ULANG & NYAWA -1
+        playSfx('retry');
+        gameState.lives = Math.max(0, gameState.lives - 1);
+        badgeBox.classList.add('hidden');
+        livesDisp.textContent = renderHearts(gameState.lives);
+
+        if (gameState.lives > 0) {
+          appendPlayerLog('Belum Tuntas (Ulang Level)', `${level.code}: ${level.location} (${correctCount}/3 Benar)`);
+
+          card.classList.add('border-amber-500');
+          emoji.textContent = '⚠️';
+          pill.textContent = 'BELUM TUNTAS • NYAWA -1';
+          pill.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3 bg-amber-100 text-amber-900 border border-emas';
+          title.textContent = '⚠️ Level Belum Tuntas!';
+          title.className = 'font-display font-bold text-2xl sm:text-3xl mb-2 text-amber-800';
+          message.textContent = `Kamu baru menjawab benar ${correctCount} dari 3 soal. Semua soal (3/3) pada level ini harus dijawab dengan benar untuk membuka level berikutnya.`;
+
+          actions.innerHTML = `
+            <button onclick="startLevel(${idx})" class="game-btn btn-gold rounded-2xl px-7 py-3.5 text-base sm:text-lg font-bold">
+              🔄 Ulangi Level Ini
+            </button>
+            <button onclick="navigateTo('map')" class="game-btn btn-sogan rounded-2xl px-5 py-3.5 text-sm sm:text-base font-bold">
+              🗺️ Ke Peta Misi
+            </button>
+          `;
+        } else {
+          // NYAWA HABIS (0) -> GAME OVER
+          appendPlayerLog('Game Over (Nyawa Habis)', `${level.code}: ${level.location} (${correctCount}/3 Benar)`);
+
+          card.classList.add('border-red-500');
+          emoji.textContent = '💔';
+          pill.textContent = 'GAME OVER • NYAWA HABIS';
+          pill.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3 bg-red-100 text-red-800 border border-red-500';
+          title.textContent = '💔 Nyawa Habis — Game Over!';
+          title.className = 'font-display font-bold text-2xl sm:text-3xl mb-2 text-red-700';
+          message.textContent = `Kamu menjawab benar ${correctCount} dari 3 soal dan kehabisan kesempatan nyawa. Jangan menyerah, kirim hasilmu atau mulai ulang petualangan dari Level 1!`;
+
+          actions.innerHTML = `
+            <button onclick="sendResultViaEmail()" class="game-btn btn-indigo rounded-2xl px-5 py-3.5 text-sm sm:text-base font-bold">
+              📧 Kirim Hasil ke Email
+            </button>
+            <button onclick="resetGameToIntro()" class="game-btn btn-gold rounded-2xl px-6 py-3.5 text-base sm:text-lg font-bold">
+              🔄 Mulai Ulang dari Level 1
+            </button>
+          `;
+        }
+      }
+
+      navigateTo('evaluation');
+    }
+
+    /* ============================================================
+       9. LAYAR PERAYAAN AKHIR (FESTIVAL BERHASIL) & EMAIL
+       ============================================================ */
+    function showEndingScreen() {
+      appendPlayerLog('Festival Berhasil (Tamat 4/4)', 'Seluruh 12 Soal Lulus 100%');
+
+      document.getElementById('certPlayerName').textContent = playerIdentity.name;
+      document.getElementById('certPlayerMeta').textContent = `${playerIdentity.school} • ${playerIdentity.grade}`;
+      document.getElementById('endingTotalScore').textContent = getTotalPoints();
+      document.getElementById('endingLives').textContent = renderHearts(gameState.lives);
+
+      const hasScript = teacherConfig.scriptUrl && teacherConfig.scriptUrl.trim().startsWith('http');
+      document.getElementById('endingSyncStatus').textContent = hasScript
+        ? '✓ Terkirim ke Google Drive'
+        : '✓ Tersimpan Lokal';
+
+      document.getElementById('endingBadgesGrid').innerHTML = LEVELS.map(lvl => `
+        <div class="bg-white border-2 border-emas rounded-2xl p-3 flex flex-col items-center shadow-sm">
+          <div class="text-3xl mb-1">${lvl.badgeEmoji}</div>
+          <div class="font-display font-bold text-xs sm:text-sm text-sogan-dark leading-tight">${lvl.badgeName}</div>
+          <div class="text-[11px] text-sogan/75 font-semibold mt-0.5">${lvl.location}</div>
+        </div>
+      `).join('');
+
+      navigateTo('ending');
+      playSfx('pass');
+      startConfetti();
+    }
+
+    function sendResultViaEmail() {
+      const toEmail = encodeURIComponent(teacherConfig.email || 'za3811222@gmail.com');
+      const completedLvls = gameState.completedLevels.filter(Boolean).length;
+      const statusText = completedLvls === 4 ? 'FESTIVAL BERHASIL (4/4 Level Lulus)' : `Selesai ${completedLvls}/4 Level`;
+
+      const subject = encodeURIComponent(
+        `[Hasil Misi Geometri] ${playerIdentity.name} - ${playerIdentity.school} (${playerIdentity.grade})`
+      );
+      const body = encodeURIComponent(
+        `Halo Bapak/Ibu Guru,\n\n` +
+        `Berikut laporan hasil bermain game edukasi matematika "MISI GEOMETRI: Petualangan di Kota Batik":\n\n` +
+        `• Nama Lengkap : ${playerIdentity.name}\n` +
+        `• Asal Sekolah : ${playerIdentity.school}\n` +
+        `• Kelas        : ${playerIdentity.grade}\n` +
+        `• Status Akhir : ${statusText}\n` +
+        `• Total Skor   : ${getTotalPoints()} / 120\n` +
+        `• Sisa Nyawa   : ${gameState.lives} / 3\n` +
+        `• Waktu        : ${new Date().toLocaleString('id-ID')}\n\n` +
+        `Terima kasih.`
+      );
+
+      window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+    }
+
+    function resetGameToIntro() {
+      playSfx('neutral');
+      gameState = {
+        unlockedLevel: 0,
+        completedLevels: [false, false, false, false],
+        levelScores: [0, 0, 0, 0],
+        lives: 3
+      };
+      navigateTo('intro');
+    }
+
+    /* ============================================================
+       10. MODAL PENGATURAN GURU & MODAL REKAP DATA PEMAIN
+       ============================================================ */
+    function openTeacherModal() {
+      playSfx('neutral');
+      document.getElementById('inputTeacherEmail').value = teacherConfig.email || 'za3811222@gmail.com';
+      document.getElementById('inputScriptUrl').value = teacherConfig.scriptUrl || '';
+      document.getElementById('teacherSavedToast').classList.add('hidden');
+      document.getElementById('modalTeacher').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('modalTeacher').classList.add('hidden');
+    }
+
+    function saveTeacherSettings() {
+      playSfx('neutral');
+      const emailVal = document.getElementById('inputTeacherEmail').value.trim();
+      const urlVal = document.getElementById('inputScriptUrl').value.trim();
+
+      teacherConfig.email = emailVal || 'za3811222@gmail.com';
+      teacherConfig.scriptUrl = urlVal;
+      saveTeacherConfigToStorage();
+
+      document.getElementById('teacherSavedToast').classList.remove('hidden');
+    }
+
+    function copyAppsScriptCode() {
+      const codeEl = document.getElementById('appsScriptCodeBlock');
+      const btn = document.getElementById('copyScriptBtn');
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = codeEl.textContent;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        btn.textContent = '✓ Tersalin!';
+        setTimeout(() => { btn.textContent = 'Salin Kode'; }, 2000);
+      } catch (e) {}
+    }
+
+    function openRecapModal() {
+      playSfx('neutral');
+      const logs = getPlayerLogs();
+      const tbody = document.getElementById('recapTableBody');
+      document.getElementById('recapFeedbackToast').classList.add('hidden');
+
+      if (!logs.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="p-6 text-center text-sogan/70">
+              Belum ada riwayat permainan yang tercatat di perangkat ini.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = logs.map(item => `
+          <tr class="hover:bg-perkamen/60">
+            <td class="p-2.5 whitespace-nowrap text-xs">${escapeHtml(item.timestamp || '')}</td>
+            <td class="p-2.5">${escapeHtml(item.name || '')}</td>
+            <td class="p-2.5">${escapeHtml(item.school || '')}</td>
+            <td class="p-2.5 whitespace-nowrap">${escapeHtml(item.grade || '')}</td>
+            <td class="p-2.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-100 text-sogan-dark border border-emas/60">
+                ${escapeHtml(item.status || '')}
+              </span>
+            </td>
+            <td class="p-2.5 text-xs">${escapeHtml(item.levelDetail || '')}</td>
+            <td class="p-2.5 font-display text-indigoBatik">${item.score ?? 0}</td>
+            <td class="p-2.5">${item.lives ?? 0}/3</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('modalRecap').classList.remove('hidden');
+    }
+
+    function closeRecapModal() {
+      document.getElementById('modalRecap').classList.add('hidden');
+    }
+
+    function downloadRecapCsv() {
+      const logs = getPlayerLogs();
+      const headers = ['Waktu', 'Nama Lengkap', 'Asal Sekolah', 'Kelas', 'Status', 'Detail Level', 'Skor', 'Sisa Nyawa'];
+      const rows = logs.map(l => [
+        l.timestamp, l.name, l.school, l.grade, l.status, l.levelDetail, l.score, l.lives
+      ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Misi_Geometri_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const toast = document.getElementById('recapFeedbackToast');
+      toast.textContent = '✓ File CSV berhasil diunduh!';
+      toast.classList.remove('hidden');
+    }
+
+    function copyRecapForSheets() {
+      const logs = getPlayerLogs();
+      const headers = ['Waktu', 'Nama Lengkap', 'Asal Sekolah', 'Kelas', 'Status', 'Detail Level', 'Skor', 'Sisa Nyawa'];
+      const lines = [
+        headers.join('\t'),
+        ...logs.map(l => [l.timestamp, l.name, l.school, l.grade, l.status, l.levelDetail, l.score, l.lives].join('\t'))
+      ];
+
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = lines.join('\n');
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+
+        const toast = document.getElementById('recapFeedbackToast');
+        toast.textContent = '✓ Tabel tersalin! Tinggal Ctrl+V di Google Sheets.';
+        toast.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       11. ANIMASI KONFETI PERAYAAN AKHIR
+       ============================================================ */
+    let confettiAnimId = null;
+    let confettiPieces = [];
+
+    function resizeConfettiCanvas() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      canvas.classList.remove('hidden');
+      resizeConfettiCanvas();
+
+      const colors = ['#F6C453', '#D99B26', '#1E3A5F', '#7E22CE', '#22C55E', '#FDF6E7'];
+      confettiPieces = Array.from({ length: 115 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 7 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2.2 + Math.random() * 3.1,
+        speedX: (Math.random() - 0.5) * 1.8,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.14
+      }));
+
+      const ctx = canvas.getContext('2d');
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiPieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      draw();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confettiCanvas');
+      if (canvas) canvas.classList.add('hidden');
+    }
+
+    window.addEventListener('resize', () => {
+      if (confettiAnimId) resizeConfettiCanvas();
+    });
+
+    /* ============================================================
+       12. INISIALISASI HALAMAN
+       ============================================================ */
+    window.onload = function () {
+      loadTeacherConfig();
+      navigateTo('intro');
+    };
+  </script>
+</body>
+</html>

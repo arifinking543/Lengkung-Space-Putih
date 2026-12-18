@@ -1,0 +1,9 @@
+LENGKUNG SPACE - CARA MENGAKSES
+
+Kualitas video otomatis: HP -> 480p | Tablet -> 720p | Desktop -> 1080p (paket FULL). Bisa dipilih manual di bawah video.
+
+A. Laptop/PC: ekstrak, buka terminal di folder ini, jalankan  python jalankan.py  lalu buka http://localhost:8000
+B. HP/tablet satu Wi-Fi dengan laptop: jalankan  python jalankan.py  lalu buka http://IP-LAPTOP:8000 (cek IP: ipconfig)
+C. GitHub Pages: repository PUBLIC > seret semua isi folder (index.html, jalankan.py, assets, video) lewat "uploading an existing file" > Commit
+   > Settings > Pages > Deploy from a branch > main > /(root) > Save. Link: https://USERNAME.github.io/NAMA-REPO/
+D. Google Sites: setelah online, Sisipkan > Sematkan > Dengan URL > tempel link.
